@@ -1,0 +1,158 @@
+<!-- Full Coquette Mochi Shop with WA Pay, Invoice, Confetti -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coquette Mochi Shop</title>
+<style>
+ body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(#ffdff5,#d8e8ff);
+  margin:0; padding:0;
+  color:#444;
+ }
+ header{
+  background:#ffecf6;
+  padding:20px;
+  text-align:center;
+  border-bottom:3px solid #f7c9e8;
+ }
+ nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:#d45dbd;
+  font-weight:600;
+ }
+ .section{padding:50px 20px; text-align:center;}
+ .menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px; padding:20px;
+ }
+ .item{
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 0 10px rgba(0,0,0,0.08);
+ }
+ button{
+  padding:10px 20px;
+  background:#ffb6df;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  font-weight:600;
+ }
+ #cartModal,#checkoutModal,#invoiceModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  backdrop-filter:blur(3px);
+  justify-content:center;
+  align-items:center;
+ }
+ .modal-box{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  width:90%; max-width:400px;
+ }
+ .pay-icons img{width:40px; margin:10px; cursor:pointer;}
+ .confetti{
+  position:fixed;
+  width:10px; height:10px;
+  background:#ffc3e8;
+  animation:fall 2s linear infinite;
+ }
+ @keyframes fall{0%{transform:translateY(-50px);}100%{transform:translateY(100vh);} }
+</style>
+</head>
+<body>
+<header>
+ <h1>Coquette Mochi Shop</h1>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="#transaksi">Transaksi</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<section id="home" class="section">
+ <h2>Soft • Sweet • Aesthetic Mochi</h2>
+ <p>Mochi lembut dengan tema coquette pastel—imut, manis, dan premium!</p>
+</section>
+
+<section id="menu" class="section">
+ <h2>Menu Mochi</h2>
+ <div class="menu-grid">
+  <div class="item"><h3>Mochi Strawberry</h3><button onclick="addToCart('Mochi Strawberry',12000)">Tambah</button></div>
+  <div class="item"><h3>Mochi Coklat</h3><button onclick="addToCart('Mochi Coklat',10000)">Tambah</button></div>
+ </div>
+</section>
+
+<section id="transaksi" class="section">
+ <h2>Keranjang</h2>
+ <button onclick="openCart()">Buka Keranjang</button>
+</section>
+
+<section id="contact" class="section">
+ <h2>Contact</h2>
+ <p>Owner: Aurelia</p>
+ <p>Phone: 0812-3456-7890</p>
+</section>
+
+<!-- CART MODAL -->
+<div id="cartModal">
+ <div class="modal-box">
+  <h3>Keranjang</h3>
+  <div id="cartItems"></div>
+  <p id="totalPrice"></p>
+  <button onclick="checkout()">Checkout</button>
+  <button onclick="closeCart()">Tutup</button>
+ </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal">
+ <div class="modal-box">
+  <h3>Pilih Metode Pembayaran</h3>
+  <div class="pay-icons">
+   <img src="https://i.ibb.co/8M4h7pM/wa.png" onclick="payWA()" />
+   <img src="https://i.ibb.co/TttKqL5/gopay.png" onclick="finishOrder()" />
+   <img src="https://i.ibb.co/zNfLDG0/ovo.png" onclick="finishOrder()" />
+   <img src="https://i.ibb.co/0sX8q1b/bank.png" onclick="finishOrder()" />
+  </div>
+  <button onclick="closeCheckout()">Batal</button>
+ </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div id="invoiceModal">
+ <div class="modal-box">
+  <h3>Invoice</h3>
+  <div id="invoiceText"></div>
+  <button onclick="downloadInvoice()">Download Invoice</button>
+  <button onclick="closeInvoice()">Tutup</button>
+ </div>
+</div>
+
+<script>
+let cart=[];
+function addToCart(name,price){cart.push({name,price});alert('Ditambahkan!');}
+function openCart(){document.getElementById('cartModal').style.display='flex';renderCart();}
+function closeCart(){document.getElementById('cartModal').style.display='none';}
+function renderCart(){let html='';let total=0;cart.forEach(c=>{html+=`<p>${c.name} - Rp${c.price}</p>`;total+=c.price;});document.getElementById('cartItems').innerHTML=html;document.getElementById('totalPrice').innerText='Total: Rp'+total;}
+function checkout(){document.getElementById('checkoutModal').style.display='flex';}
+function closeCheckout(){document.getElementById('checkoutModal').style.display='none';}
+function payWA(){window.open('https://wa.me/6281234567890?text=Halo!%20Saya%20mau%20order%20mochi.');finishOrder();}
+function finishOrder(){confetti();generateInvoice();cart=[];closeCart();closeCheckout();}
+function generateInvoice(){let html='';html+='<h4>Terima kasih telah membeli!</h4>';html+='<p>Pesanan Anda sudah diproses.</p>';document.getElementById('invoiceText').innerHTML=html;document.getElementById('invoiceModal').style.display='flex';}
+function closeInvoice(){document.getElementById('invoiceModal').style.display='none';}
+function downloadInvoice(){const blob=new Blob([document.getElementById('invoiceText').innerText],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='invoice.txt';a.click();}
+function confetti(){for(let i=0;i<20;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ffc3e8','#d8e8ff','#ffbde3'][Math.floor(Math.random()*3)];document.body.appendChild(c);setTimeout(()=>c.remove(),2000);}}
+</script>
+</body>
+</html>

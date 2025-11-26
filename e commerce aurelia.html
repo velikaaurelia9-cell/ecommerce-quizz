@@ -1,0 +1,569 @@
+<!-- mochi-shop-beauty.html -->
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>La Petite Mochi — Coquette Mochi Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --pink-100: #fff0f7;
+    --pink-200: #ffd6e8;
+    --pink-300: #ffb6df;
+    --blue-100: #f0fbff;
+    --blue-200: #d9f0ff;
+    --accent: linear-gradient(90deg,#ffb6df,#bfe9ff);
+    --text: #2b2430;
+    --muted: #85798a;
+    --glass: rgba(255,255,255,0.7);
+    --card-shadow: 0 14px 40px rgba(43,36,48,0.08);
+    --radius: 18px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background:
+      radial-gradient(800px 480px at 8% 12%, var(--pink-200) 0%, transparent 18%),
+      radial-gradient(700px 420px at 92% 88%, var(--blue-200) 0%, transparent 16%),
+      linear-gradient(180deg,#fff,#fff);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+  }
+
+  /* center wrapper */
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:20px;
+  }
+
+  /* header */
+  header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:26px;
+  }
+  .brand{
+    display:flex;gap:12px;align-items:center;
+  }
+  .logo{
+    width:76px;height:76px;border-radius:16px;
+    background:var(--accent);
+    display:grid;place-items:center;
+    font-family:'Playfair Display';font-size:22px;color:white;box-shadow:var(--card-shadow);
+  }
+  .brand .title{font-family:'Playfair Display';font-size:20px;margin:0}
+  .brand .tag{color:var(--muted);font-size:13px;margin-top:4px}
+
+  nav{display:flex;gap:10px;align-items:center}
+  nav button{background:transparent;border:0;padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+  nav button:hover{background:var(--glass)}
+
+  .action{
+    display:flex;gap:8px;align-items:center;
+  }
+  .btn-primary{
+    padding:10px 14px;border-radius:12px;border:0;background:var(--accent);font-weight:700;cursor:pointer;
+    box-shadow:0 10px 30px rgba(167,216,255,0.18);
+  }
+
+  /* hero */
+  .hero{
+    display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;margin-bottom:26px;
+  }
+  .hero-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.95));
+    padding:26px;border-radius:var(--radius);box-shadow:var(--card-shadow);
+  }
+  .kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#ffd6ef,#d7f0ff);font-weight:700;font-size:13px}
+  .hero h1{font-family:'Playfair Display';margin:12px 0 12px 0;font-size:32px}
+  .hero p{color:var(--muted);margin:0 0 16px 0}
+  .hero .cta{display:flex;gap:12px;margin-top:12px}
+
+  /* hero visual */
+  .card-visual{
+    border-radius:22px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.7), #fff);
+    box-shadow:var(--card-shadow);display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .art{
+    width:320px;height:220px;border-radius:14px;background:linear-gradient(135deg,#fff0f7,#e6f7ff);
+    display:grid;place-items:center;font-family:'Playfair Display';font-size:20px;color:var(--text);border:8px solid rgba(255,255,255,0.8);
+  }
+  .ribbon{
+    display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#fff,#ffeef8);
+    color:var(--muted);font-weight:600;font-size:13px;
+  }
+
+  /* products */
+  .section{margin-top:20px}
+  .products{
+    margin-top:14px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;
+  }
+
+  .product{
+    background:linear-gradient(180deg, rgba(255,255,255,0.98), #fff);
+    border-radius:16px;padding:16px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:10px;transition:transform .22s ease, box-shadow .22s ease;
+    border:1px solid rgba(200,180,200,0.06);
+  }
+  .product:hover{transform:translateY(-8px)}
+  .product .img{
+    height:150px;border-radius:12px;background:linear-gradient(135deg,#fff0f7,#e6f7ff);display:grid;place-items:center;font-family:'Playfair Display';font-size:18px;color:var(--text);
+    border:8px solid rgba(255,255,255,0.85);
+  }
+  .product .flavor{font-weight:700;font-size:16px}
+  .product .desc{color:var(--muted);font-size:13px}
+  .product .price{font-weight:800;color:#b2336a}
+  .product .controls{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+  .qty{display:flex;gap:8px;align-items:center;background:var(--glass);padding:6px;border-radius:10px}
+  .qty button{width:34px;height:34px;border-radius:8px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+  .qty .num{min-width:28px;text-align:center;font-weight:700}
+
+  /* cart summary (fixed on the right on wide screens) */
+  .layout{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:18px;
+    align-items:start;
+  }
+  .cart{
+    background:linear-gradient(180deg,#fff7fb,#fff);
+    padding:18px;border-radius:16px;box-shadow:var(--card-shadow);position:sticky;top:28px;
+  }
+  .cart h3{margin-top:0}
+  .cart-list{display:flex;flex-direction:column;gap:12px;max-height:320px;overflow:auto;padding-right:6px}
+  .cart-item{display:flex;gap:10px;align-items:center;justify-content:space-between}
+  .cart-item .meta{flex:1}
+  .cart-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .small-ghost{background:transparent;border:1px dashed rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer}
+
+  /* payment buttons */
+  .pay-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .pay-btn{padding:10px 12px;border-radius:10px;border:0;cursor:pointer;background:linear-gradient(90deg,#ffe1f0,#d7f5ff);font-weight:700}
+
+  /* footer */
+  footer{margin-top:28px;text-align:center;color:var(--muted)}
+
+  /* invoice printable */
+  @media print{
+    body *{visibility:hidden}
+    #invoicePrintable, #invoicePrintable *{visibility:visible}
+    #invoicePrintable{position:fixed;left:0;top:0}
+  }
+
+  /* responsive */
+  @media (max-width:1000px){
+    .hero{grid-template-columns:1fr}
+    .layout{grid-template-columns:1fr}
+    .card-visual .art{width:100%;height:180px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">LP</div>
+        <div>
+          <div class="title">La Petite Mochi</div>
+          <div class="tag">coquette • pastel • handcrafted</div>
+        </div>
+      </div>
+
+      <nav>
+        <button onclick="scrollTo('home')">Home</button>
+        <button onclick="scrollTo('menu')">Menu</button>
+        <button onclick="scrollTo('transaksi')">Transaksi</button>
+        <button onclick="scrollTo('kontak')">Kontak</button>
+      </nav>
+
+      <div class="action">
+        <button class="btn-primary" onclick="openCheckout()">Checkout</button>
+      </div>
+    </header>
+
+    <!-- HERO / intro -->
+    <section id="home" class="hero">
+      <div class="hero-card">
+        <div class="kicker">Limited • Edisi Sakura</div>
+        <h1>Kenikmatan kecil, kemasan aesthetic</h1>
+        <p class="muted">Mochi lembut dibuat handmade setiap batch. Pilih rasa favorit; cocok untuk hadiah dan snack manis.</p>
+
+        <div style="display:flex; gap:12px; margin-top:12px;">
+          <button class="btn-primary" onclick="scrollTo('menu')">Lihat Menu</button>
+          <button class="small-ghost" onclick="scrollTo('transaksi')">Buka Keranjang</button>
+        </div>
+      </div>
+
+      <aside class="card-visual">
+        <div class="art">✨ Mochi Aesthetic ✨</div>
+        <div class="ribbon">Handmade • Tanpa Pengawet</div>
+      </aside>
+    </section>
+
+    <!-- PRODUCTS + CART layout -->
+    <div class="section layout" id="menu">
+      <main>
+        <h2 style="margin:0 0 8px 0">Menu Mochi</h2>
+        <p class="muted" style="margin:0 0 14px 0">Tekstur kenyal, isian lembut — pilih dan atur jumlahnya.</p>
+
+        <div class="products" id="productGrid">
+          <!-- product cards injected by JS -->
+        </div>
+      </main>
+
+      <aside class="cart" id="cartBox">
+        <h3>Keranjang</h3>
+        <div class="cart-list" id="cartList">
+          <div class="muted">Belum ada item di keranjang.</div>
+        </div>
+
+        <div class="cart-summary" style="margin-top:12px">
+          <div><strong>Total:</strong> <span id="cartTotal">Rp 0</span></div>
+          <div class="muted" style="font-size:13px">Item: <span id="cartCount">0</span></div>
+        </div>
+
+        <div class="cart-actions">
+          <button class="pay-btn" onclick="openCheckout()">Pilih Metode Pembayaran</button>
+          <button class="small-ghost" onclick="cancelAll()">Batalkan Semua</button>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">
+          <strong>Metode cepat:</strong>
+          <div class="pay-row" style="margin-top:8px">
+            <button class="pay-btn" onclick="pay('gopay')">GoPay</button>
+            <button class="pay-btn" onclick="pay('ovo')">OVO</button>
+            <button class="pay-btn" onclick="payWA()">WhatsApp</button>
+            <button class="small-ghost" onclick="pay('bank')">Transfer Bank</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- transaksi anchor -->
+    <section id="transaksi" style="margin-top:18px"></section>
+
+    <!-- contact -->
+    <section id="kontak" style="margin-top:20px">
+      <div style="background:var(--glass);padding:16px;border-radius:12px;">
+        <h3 style="margin:0 0 8px 0">Kontak Penjual</h3>
+        <p class="muted" style="margin:0">Nama: La Petite Mochi (Aurelia)</p>
+        <p class="muted" style="margin:0">WA: <a href="https://wa.me/6281996881118" target="_blank">0819-9688-1118</a></p>
+      </div>
+    </section>
+
+    <footer>
+      © La Petite Mochi — coquette pastel • dibuat dengan cinta
+    </footer>
+  </div>
+
+  <!-- checkout modal (inline) -->
+  <div id="checkoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;padding:18px;z-index:60">
+    <div style="background:white;padding:18px;border-radius:14px;max-width:480px;width:100%;box-shadow:var(--card-shadow)">
+      <h3 style="margin-top:0">Pilih Metode Pembayaran</h3>
+      <p class="muted">(Jika membuka dari HP dan aplikasi terpasang, GoPay/OVO akan mencoba terbuka)</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="pay-btn" onclick="pay('gopay')">GoPay</button>
+        <button class="pay-btn" onclick="pay('ovo')">OVO</button>
+        <button class="pay-btn" onclick="payWA()">WhatsApp</button>
+        <button class="small-ghost" onclick="pay('bank')">Transfer Bank</button>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button class="small-ghost" onclick="closeCheckout()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- printable invoice container -->
+  <div id="invoicePrintable" style="display:none;position:fixed;left:0;top:0;padding:20px;background:#fff;z-index:90">
+    <!-- content injected -->
+  </div>
+
+<script>
+  // products data
+  const PRODUCTS = [
+    { id:'coklat', name:'Mochi Coklat', price:25000, img:'🍫', desc:'Ganache coklat premium, lembut & kaya rasa.' },
+    { id:'straw', name:'Mochi Strawberry', price:26000, img:'🍓', desc:'Isian selai strawberry segar; manis asam seimbang.' },
+    { id:'matcha', name:'Mochi Matcha', price:30000, img:'🍵', desc:'Matcha autentik dengan aftertaste lembut.' },
+    { id:'velvet', name:'Mochi Velvet', price:32000, img:'🌸', desc:'Edisi spesial: swirl matcha-cocoa.' }
+  ];
+
+  // cart state
+  let cart = {}; // id -> qty
+
+  // init UI: render products
+  const productGrid = document.getElementById('productGrid');
+  function renderProducts(){
+    productGrid.innerHTML = '';
+    PRODUCTS.forEach(p => {
+      const el = document.createElement('div');
+      el.className = 'product';
+      el.innerHTML = `
+        <div class="img" aria-hidden="true">${p.img}</div>
+        <div class="flavor">${p.name}</div>
+        <div class="desc">${p.desc}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+          <div class="price">Rp ${p.price.toLocaleString('id-ID')}</div>
+          <div style="font-size:13px;color:var(--muted)">Stock: ready</div>
+        </div>
+        <div class="controls">
+          <div class="qty" aria-label="Pengatur jumlah">
+            <button onclick="changeQty('${p.id}', -1)">−</button>
+            <div class="num" id="num-${p.id}">${cart[p.id] || 0}</div>
+            <button onclick="changeQty('${p.id}', 1)">+</button>
+          </div>
+          <button class="btn-primary" onclick="addToCart('${p.id}')">Tambahkan</button>
+        </div>
+      `;
+      productGrid.appendChild(el);
+    });
+  }
+
+  // quantity controls per product
+  function changeQty(id, delta){
+    const before = cart[id] || 0;
+    const after = Math.max(0, before + delta);
+    if(after === 0) delete cart[id];
+    else cart[id] = after;
+    document.getElementById('num-' + id).textContent = after;
+    renderCart();
+  }
+
+  // quick add (adds one and updates product counter)
+  function addToCart(id){
+    cart[id] = (cart[id] || 0) + 1;
+    document.getElementById('num-' + id).textContent = cart[id];
+    renderCart();
+    flashToast('Ditambahkan ke keranjang!');
+  }
+
+  // render cart sidebar
+  function renderCart(){
+    const list = document.getElementById('cartList');
+    list.innerHTML = '';
+    let total = 0;
+    let count = 0;
+    for(const id in cart){
+      const p = PRODUCTS.find(x => x.id === id);
+      const qty = cart[id];
+      count += qty;
+      total += qty * p.price;
+
+      const item = document.createElement('div');
+      item.className = 'cart-item';
+      item.innerHTML = `
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(90deg,#fff0f7,#e6f7ff);display:grid;place-items:center;font-size:20px">${p.img}</div>
+          <div class="meta">
+            <div style="font-weight:700">${p.name}</div>
+            <div style="font-size:13px;color:var(--muted)">Rp ${(p.price * qty).toLocaleString('id-ID')}</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+          <div style="display:flex;gap:6px">
+            <button onclick="changeQty('${id}', -1)" class="small-ghost" aria-label="Kurangi">−</button>
+            <div style="min-width:26px;text-align:center">${qty}</div>
+            <button onclick="changeQty('${id}', 1)" class="small-ghost" aria-label="Tambah">+</button>
+          </div>
+          <button style="background:#ffd7e9;border-radius:8px;padding:6px 8px;border:0;cursor:pointer" onclick="removeItem('${id}')">Hapus</button>
+        </div>
+      `;
+      list.appendChild(item);
+    }
+
+    if(count === 0){
+      list.innerHTML = '<div class="muted">Keranjang kosong — tambahkan mochi favoritmu.</div>';
+    }
+
+    document.getElementById('cartTotal').textContent = 'Rp ' + total.toLocaleString('id-ID');
+    document.getElementById('cartCount').textContent = count;
+  }
+
+  function removeItem(id){
+    delete cart[id];
+    const numEl = document.getElementById('num-' + id);
+    if(numEl) numEl.textContent = 0;
+    renderCart();
+  }
+
+  function cancelAll(){
+    if(!confirm('Batalkan semua pesanan?')) return;
+    cart = {};
+    document.querySelectorAll('[id^="num-"]').forEach(el => el.textContent = 0);
+    renderCart();
+    flashToast('Pesanan dibatalkan.');
+  }
+
+  // checkout modal helpers
+  function openCheckout(){
+    const count = Object.values(cart).reduce((s,v)=>s+v,0);
+    if(count === 0){ alert('Keranjang kosong — tambahkan barang dulu.'); return; }
+    document.getElementById('checkoutModal').style.display = 'flex';
+  }
+  function closeCheckout(){
+    document.getElementById('checkoutModal').style.display = 'none';
+  }
+
+  // compute total
+  function computeTotal(){
+    let amount = 0, items = 0;
+    for(const id in cart){
+      const p = PRODUCTS.find(x=>x.id===id);
+      items += cart[id];
+      amount += cart[id] * p.price;
+    }
+    return { items, amount };
+  }
+
+  // payment flows with deep-link fallback
+  function pay(method){
+    const total = computeTotal();
+    if(total.amount === 0){ alert('Keranjang kosong!'); closeCheckout(); return; }
+
+    if(method === 'gopay'){
+      // try deep link
+      window.location.href = 'gopay://';
+      finalizeOrder('GoPay');
+    } else if(method === 'ovo'){
+      window.location.href = 'ovo://';
+      finalizeOrder('OVO');
+    } else if(method === 'bank'){
+      alert('Silakan transfer ke BCA 123456789 a/n La Petite Mochi. Kirim bukti via WA setelah transfer.');
+      finalizeOrder('Transfer Bank');
+    }
+    closeCheckout();
+  }
+
+  // WhatsApp direct chat with prefilled order text
+  function payWA(){
+    const total = computeTotal();
+    if(total.amount === 0){ alert('Keranjang kosong!'); closeCheckout(); return; }
+    const lines = [];
+    for(const id in cart){
+      const p = PRODUCTS.find(x=>x.id===id);
+      lines.push(`${p.name} x ${cart[id]} - Rp ${ (p.price * cart[id]).toLocaleString('id-ID') }`);
+    }
+    const message = encodeURIComponent('Halo La Petite Mochi! Saya mau pesan:\\n' + lines.join('\\n') + '\\nTotal: Rp ' + total.amount.toLocaleString('id-ID'));
+    window.open('https://wa.me/6281996881118?text=' + message, '_blank');
+    finalizeOrder('WhatsApp');
+    closeCheckout();
+  }
+
+  // finalize order: confetti + invoice + clear cart
+  function finalizeOrder(method){
+    confetti();
+    const total = computeTotal();
+    const now = new Date();
+    const invoiceHtml = `
+      <div style="font-family:Inter,Arial;width:700px;padding:24px;">
+        <h2 style="margin:0 0 6px 0;font-family:Playfair Display">La Petite Mochi</h2>
+        <div style="color:var(--muted);margin-bottom:8px">${now.toLocaleString()}</div>
+        <div style="margin-top:12px"><strong>Metode Pembayaran:</strong> ${method}</div>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eee"/>
+        <div>
+          ${Object.keys(cart).map(id => {
+            const p = PRODUCTS.find(x=>x.id===id);
+            return `<div style="display:flex;justify-content:space-between;margin:6px 0;"><div>${p.name} x ${cart[id]}</div><div>Rp ${(p.price * cart[id]).toLocaleString('id-ID')}</div></div>`;
+          }).join('')}
+        </div>
+        <hr style="margin:10px 0;border:none;border-top:1px solid #eee"/>
+        <div style="display:flex;justify-content:space-between;font-weight:800;margin-top:8px">
+          <div>Total</div><div>Rp ${ total.amount.toLocaleString('id-ID') }</div>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">Terima kasih telah berbelanja! Kirim bukti pembayaran via WA jika perlu konfirmasi cepat.</div>
+      </div>
+    `;
+    // show invoice in printable container
+    const invoiceContainer = document.getElementById('invoicePrintable');
+    invoiceContainer.innerHTML = invoiceHtml;
+    invoiceContainer.style.display = 'block';
+
+    // small delay so user sees invoice; clear cart after
+    setTimeout(()=> {
+      window.print(); // user can print or save as PDF
+      invoiceContainer.style.display = 'none';
+      cart = {};
+      document.querySelectorAll('[id^="num-"]').forEach(el => el.textContent = 0);
+      renderCart();
+      flashToast('Pesanan diteruskan. Invoice siap dicetak.');
+    }, 700);
+  }
+
+  // confetti (pastel)
+  function confetti(){
+    const colors = ['#ffc3e8','#d8e8ff','#ffdfc3','#fbe8ff'];
+    for(let i=0;i<36;i++){
+      const el = document.createElement('div');
+      el.style.position='fixed';
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.top = '-10vh';
+      el.style.width = (6+Math.random()*12)+'px';
+      el.style.height = (6+Math.random()*12)+'px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.opacity = 0.95;
+      el.style.borderRadius = (Math.random()>0.6? '50%':'2px');
+      el.style.zIndex = 9999;
+      el.style.transform = `rotate(${Math.random()*360}deg)`;
+      el.style.transition = 'transform 2.6s linear, top 2.6s linear, opacity 1s ease 1.3s';
+      document.body.appendChild(el);
+      requestAnimationFrame(()=> {
+        el.style.top = (80 + Math.random()*120) + 'vh';
+        el.style.transform = `rotate(${Math.random()*720}deg)`;
+      });
+      setTimeout(()=> {
+        el.style.opacity = 0;
+        setTimeout(()=> el.remove(), 1200);
+      }, 2600);
+    }
+  }
+
+  // small toast
+  function flashToast(text){
+    const t = document.createElement('div');
+    t.textContent = text;
+    t.style.position='fixed';
+    t.style.left='50%';
+    t.style.transform='translateX(-50%)';
+    t.style.bottom='28px';
+    t.style.background='linear-gradient(90deg,#ffd6ef,#d7f0ff)';
+    t.style.padding='10px 14px';
+    t.style.borderRadius='999px';
+    t.style.boxShadow='0 8px 24px rgba(43,36,48,0.12)';
+    t.style.zIndex=10000;
+    document.body.appendChild(t);
+    setTimeout(()=> t.style.opacity = 0, 1600);
+    setTimeout(()=> t.remove(), 2200);
+  }
+
+  // helpers
+  function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+  function closeCheckout(){ document.getElementById('checkoutModal').style.display = 'none'; }
+  function openCheckout(){ document.getElementById('checkoutModal').style.display = 'flex'; }
+
+  // click outside to close checkout modal
+  document.addEventListener('click', (e) => {
+    const modal = document.getElementById('checkoutModal');
+    if(!modal) return;
+    if(modal.style.display === 'flex' && e.target === modal) modal.style.display='none';
+  });
+
+  // initial render
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
+
+
